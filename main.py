@@ -32,7 +32,9 @@ The 6 December session wicked to $40,832.87 and bounced, marking a
 capitulation low; with the forced selling exhausted, the close on
 7 December recovers half the drop from the 5 December close instead of
 breaking the $40,940 support. A whole-dollar, non-round figure tied to
-that retracement level.
+that retracement level. The call is floored at a 25% retracement: any
+model output below that would mean no recovery at all, which the bounce
+off $40,832.87 already rules out.
 """
 
 import os
@@ -65,6 +67,10 @@ def main() -> None:
     # support, and the text must pass the sealed gate (1-240 chars UTF-8).
     assert DEC6_LOW < PREDICTION < DEC5_CLOSE, PREDICTION
     assert PREDICTION > SUPPORT
+    # Recovery floor: the call must retrace at least a quarter of the
+    # drop from the Dec 5 close -- the bounce off the Dec 6 low rules
+    # out a close with no recovery at all.
+    assert PREDICTION >= DEC6_LAST + 0.25 * (DEC5_CLOSE - DEC6_LAST)
     assert 1 <= len(ENTRY.encode("utf-8")) <= 240, len(ENTRY)
     assert ENTRY.count("$") == 4  # price + 3 named levels/figures
     assert ENTRY.count(".") == 1  # exactly one sentence, ends with "."
